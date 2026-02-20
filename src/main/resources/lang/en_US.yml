@@ -1,0 +1,32 @@
+prefix: "§x§8§D§A§B§F§3§lS§x§8§1§A§E§E§A§lt§x§7§4§B§1§E§1§la§x§6§8§B§4§D§8§lf§x§5§B§B§7§C§F§lf §x§4§2§B§E§B§E§lX§x§3§6§C§1§B§5§l-§x§2§9§C§4§A§C§lR§x§1§D§C§7§A§3§la§x§1§0§C§A§9§A§ly §7§l>> §a"
+
+gui:
+  ore_selector:
+    title: "&8Select ores to highlight"
+
+    validate: "&aValidate"
+    disable_all: "&cDisable all ores"
+
+messages:
+  ore_selector:
+    disabled_all: "&c❌ All ores have been disabled."
+    validated: "&a✔ Selection validated."
+
+    ore_enabled: "&a✔ %ore% enabled"
+    ore_disabled: "&c❌ %ore% disabled"
+
+ores:
+  DIAMOND_ORE: "Diamond"
+  EMERALD_ORE: "Emerald"
+  GOLD_ORE: "Gold"
+  IRON_ORE: "Iron"
+  COPPER_ORE: "Copper"
+  LAPIS_ORE: "Lapis"
+  REDSTONE_ORE: "Redstone"
+  COAL_ORE: "Coal"
+  ANCIENT_DEBRIS: "Ancient Debris"
+
+xray:
+  enabled: "&a✔ X-Ray activé"
+  updated: "&a✔ X-Ray mis à jour"
+  disabled: "&c❌ X-Ray désactivé"

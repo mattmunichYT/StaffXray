@@ -1,0 +1,32 @@
+prefix: "§x§8§D§A§B§F§3§lS§x§8§1§A§E§E§A§lt§x§7§4§B§1§E§1§la§x§6§8§B§4§D§8§lf§x§5§B§B§7§C§F§lf §x§4§2§B§E§B§E§lX§x§3§6§C§1§B§5§l-§x§2§9§C§4§A§C§lR§x§1§D§C§7§A§3§la§x§1§0§C§A§9§A§ly §7§l>> §a"
+
+gui:
+  ore_selector:
+    title: "&8Sélection des minerais à afficher"
+
+    validate: "&aValider"
+    disable_all: "&cDésactiver tous les minerais"
+
+messages:
+  ore_selector:
+    disabled_all: "&c❌ Tous les minerais ont été désactivés."
+    validated: "&a✔ Sélection validée."
+
+    ore_enabled: "&a✔ %ore% activé"
+    ore_disabled: "&c❌ %ore% désactivé"
+
+ores:
+  DIAMOND_ORE: "Diamant"
+  EMERALD_ORE: "Émeraude"
+  GOLD_ORE: "Or"
+  IRON_ORE: "Fer"
+  COPPER_ORE: "Cuivre"
+  LAPIS_ORE: "Lapis"
+  REDSTONE_ORE: "Redstone"
+  COAL_ORE: "Charbon"
+  ANCIENT_DEBRIS: "Débris antiques"
+
+xray:
+  enabled: "&a✔ X-Ray activé"
+  updated: "&a✔ X-Ray mis à jour"
+  disabled: "&c❌ X-Ray désactivé"

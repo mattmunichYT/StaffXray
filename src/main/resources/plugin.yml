@@ -1,0 +1,13 @@
+name: StaffXray
+version: '1.0-RELEASE'
+main: fr.mattmunich.staffxray.Main
+api-version: '1.21'
+author: mattmunich
+description: A powerful X-Ray plugin for your server's staff
+prefix: "[Staff X-Ray]"
+permissions:
+  xray:
+    description: Allows to use X-Ray
+commands:
+  xray:
+    description: Command to enable X-Ray

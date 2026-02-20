@@ -1,0 +1,187 @@
+package fr.mattmunich.staffxray.xray;
+
+import fr.mattmunich.staffxray.Main;
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.entity.*;
+import org.bukkit.util.Transformation;
+
+import java.util.*;
+
+public class XRayOutlineManager {
+
+    private final Main main;
+
+    private final Map<UUID, List<Material>> enabled = new HashMap<>();
+    private final Map<Player, List<BlockDisplay>> activeMarkers = new HashMap<>();
+
+    public XRayOutlineManager(Main main) {
+        this.main = main;
+    }
+
+    public void toggle(Player player, List<Material> ores) {
+
+        if (ores == null || ores.isEmpty()) {
+            disable(player);
+            player.sendMessage(main.prefix + main.getLang().get("xray.disabled"));
+            return;
+        }
+
+        ores = addDeepslateVariants(ores);
+
+        if (enabled.containsKey(player.getUniqueId())) {
+            disable(player);
+            enable(player, ores);
+            player.sendMessage(main.prefix + main.getLang().get("xray.updated"));
+            return;
+        }
+
+        enable(player, ores);
+        player.sendMessage(main.prefix + main.getLang().get("xray.enabled"));
+    }
+
+    private void enable(Player player, List<Material> ores) {
+
+        enabled.put(player.getUniqueId(), ores);
+
+        List<BlockDisplay> markers = new ArrayList<>();
+        activeMarkers.put(player, markers);
+
+        Bukkit.getScheduler().runTaskTimer(
+                main,
+                task -> {
+
+                    // Clear old markers
+                    markers.forEach(Entity::remove);
+                    markers.clear();
+
+                    // Stop task if disabled
+                    if (!enabled.containsKey(player.getUniqueId())) {
+                        task.cancel();
+                        return;
+                    }
+
+                    int radius = 25;
+                    Location center = player.getLocation();
+
+                    for (int x = -radius; x <= radius; x++) {
+                        for (int y = -radius; y <= radius; y++) {
+                            for (int z = -radius; z <= radius; z++) {
+
+                                Location loc = center.clone().add(x, y, z);
+                                Material type = loc.getBlock().getType();
+
+                                if (!enabled.get(player.getUniqueId()).contains(type))
+                                    continue;
+
+                                Block block = loc.getBlock();
+                                Location spawnLoc = block.getLocation();
+
+                                spawnLoc.setYaw(0F);
+                                spawnLoc.setPitch(0F);
+
+                                BlockDisplay blockDisplay = (BlockDisplay)
+                                        player.getWorld().spawnEntity(
+                                                spawnLoc,
+                                                EntityType.BLOCK_DISPLAY
+                                        );
+
+                                blockDisplay.setBlock(block.getBlockData());
+
+                                blockDisplay.setGlowing(true);
+                                blockDisplay.setGlowColorOverride(getGlowColorFor(type));
+                                blockDisplay.setBillboard(Display.Billboard.FIXED);
+
+                                blockDisplay.setGravity(false);
+                                blockDisplay.setInvulnerable(true);
+
+                                Transformation t = blockDisplay.getTransformation();
+                                t.getScale().set(1.01F, 1.01F, 1.01F);
+                                blockDisplay.setTransformation(t);
+
+                                // Only visible to that player
+                                player.showEntity(main, blockDisplay);
+
+                                markers.add(blockDisplay);
+
+                                // Hide from others
+                                for (Player all : Bukkit.getOnlinePlayers()) {
+                                    if (!all.equals(player)) {
+                                        all.hideEntity(main, blockDisplay);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                0L, 40L
+        );
+    }
+
+    private void disable(Player player) {
+
+        enabled.remove(player.getUniqueId());
+
+        if (activeMarkers.containsKey(player)) {
+            activeMarkers.get(player).forEach(Entity::remove);
+            activeMarkers.remove(player);
+        }
+    }
+
+    private Color getGlowColorFor(Material type) {
+        return switch (type) {
+
+            case DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE ->
+                    Color.fromRGB(0, 255, 255);
+
+            case EMERALD_ORE, DEEPSLATE_EMERALD_ORE ->
+                    Color.fromRGB(0, 255, 0);
+
+            case GOLD_ORE, DEEPSLATE_GOLD_ORE ->
+                    Color.fromRGB(255, 215, 0);
+
+            case IRON_ORE, DEEPSLATE_IRON_ORE ->
+                    Color.fromRGB(130, 130, 130);
+
+            case ANCIENT_DEBRIS ->
+                    Color.fromRGB(255, 60, 60);
+
+            case LAPIS_ORE, DEEPSLATE_LAPIS_ORE ->
+                    Color.fromRGB(60, 100, 255);
+
+            case REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE ->
+                    Color.fromRGB(255, 0, 0);
+
+            case COAL_ORE, DEEPSLATE_COAL_ORE ->
+                    Color.fromRGB(0, 0, 0);
+
+            case COPPER_ORE, DEEPSLATE_COPPER_ORE ->
+                    Color.fromRGB(255, 140, 60);
+
+            default -> Color.WHITE;
+        };
+    }
+
+    private List<Material> addDeepslateVariants(Collection<Material> ores) {
+
+        List<Material> result = new ArrayList<>(ores);
+
+        for (Material m : ores) {
+            switch (m) {
+                case DIAMOND_ORE -> result.add(Material.DEEPSLATE_DIAMOND_ORE);
+                case EMERALD_ORE -> result.add(Material.DEEPSLATE_EMERALD_ORE);
+                case GOLD_ORE -> result.add(Material.DEEPSLATE_GOLD_ORE);
+                case IRON_ORE -> result.add(Material.DEEPSLATE_IRON_ORE);
+                case COPPER_ORE -> {
+                    result.add(Material.DEEPSLATE_COPPER_ORE);
+                    result.add(Material.COPPER_BLOCK);
+                }
+                case LAPIS_ORE -> result.add(Material.DEEPSLATE_LAPIS_ORE);
+                case REDSTONE_ORE -> result.add(Material.DEEPSLATE_REDSTONE_ORE);
+                case COAL_ORE -> result.add(Material.DEEPSLATE_COAL_ORE);
+            }
+        }
+
+        return result;
+    }
+}
