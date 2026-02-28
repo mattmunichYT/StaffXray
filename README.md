@@ -3,6 +3,10 @@
 A modern, lightweight X-Ray staff tool for Minecraft servers.
 Highlight ores around players using glowing outlines — no resource packs or client mods required.
 
+## Download links:
+- [Modrinth](https://modrinth.com/plugin/staffxray)
+- [CurseForge](https://www.curseforge.com/minecraft/bukkit-plugins/staff-x-ray)
+
 ⸻
 
 ## 📌 Overview
@@ -52,7 +56,7 @@ Opens the ore selection menu.
 ⸻
 
 ## ⚙ Installation
-1.	Download the latest release.
+1.	Download the latest release (see Download links)
 2.	Place the .jar file inside your plugins/ folder.
 3.	Restart your server.
 4.	Configure language in config.yml if needed.
