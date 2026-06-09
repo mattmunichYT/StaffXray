@@ -9,11 +9,12 @@ gui:
 
 messages:
   ore_selector:
-    disabled_all: "&c❌ All ores have been disabled."
-    validated: "&a✔ Selection validated."
-
     ore_enabled: "&a✔ %ore% enabled"
     ore_disabled: "&c❌ %ore% disabled"
+  xray:
+    enabled: "&a✔ X-Ray enabled"
+    updated: "&a✔ X-Ray updated"
+    disabled: "&c❌ X-Ray disabled"
 
 ores:
   DIAMOND_ORE: "Diamond"
@@ -26,7 +27,3 @@ ores:
   COAL_ORE: "Coal"
   ANCIENT_DEBRIS: "Ancient Debris"
 
-xray:
-  enabled: "&a✔ X-Ray activé"
-  updated: "&a✔ X-Ray mis à jour"
-  disabled: "&c❌ X-Ray désactivé"

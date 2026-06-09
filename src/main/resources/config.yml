@@ -1,1 +1,13 @@
+# Staff X-Ray
+## Coded by mattmunich
+# ---------------------
+# This is Staff X-Ray's configuration file, you can configurate the plugin in this file.
+
+
+# The plugin's language
+## Default: en_US -> plugin will use messages from /lang/en_US.yml
 lang: en_US
+
+# The radius that the ore-detector will check
+## Higher values might cause some significant lag, default value is 25
+radius: 25

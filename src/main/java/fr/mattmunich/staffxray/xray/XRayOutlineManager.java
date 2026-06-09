@@ -4,9 +4,11 @@ import fr.mattmunich.staffxray.Main;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.*;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
 
 import java.util.*;
+import java.util.logging.Level;
 
 public class XRayOutlineManager {
 
@@ -14,6 +16,7 @@ public class XRayOutlineManager {
 
     private final Map<UUID, List<Material>> enabled = new HashMap<>();
     private final Map<Player, List<BlockDisplay>> activeMarkers = new HashMap<>();
+    private final Map<Player, BukkitTask> xrayTask = new  HashMap<>();
 
     public XRayOutlineManager(Main main) {
         this.main = main;
@@ -23,33 +26,56 @@ public class XRayOutlineManager {
 
         if (ores == null || ores.isEmpty()) {
             disable(player);
-            player.sendMessage(main.prefix + main.getLang().get("xray.disabled"));
+            player.sendMessage(main.prefix + main.getLang().get("messages.xray.disabled"));
             return;
         }
 
         ores = addDeepslateVariants(ores);
 
-        if (enabled.containsKey(player.getUniqueId())) {
+        if (enabled.containsKey(player.getUniqueId()) || activeMarkers.containsKey(player)) {
             disable(player);
             enable(player, ores);
-            player.sendMessage(main.prefix + main.getLang().get("xray.updated"));
+            player.sendMessage(main.prefix + main.getLang().get("messages.xray.updated"));
             return;
         }
 
         enable(player, ores);
-        player.sendMessage(main.prefix + main.getLang().get("xray.enabled"));
+        player.sendMessage(main.prefix + main.getLang().get("messages.xray.enabled"));
     }
 
     private void enable(Player player, List<Material> ores) {
+        if(enabled.containsKey(player.getUniqueId())) return;
 
         enabled.put(player.getUniqueId(), ores);
 
         List<BlockDisplay> markers = new ArrayList<>();
         activeMarkers.put(player, markers);
 
+        long delay = 40;
+        //Will be set to the config value, but if it doesn't work will just stay set ot 25.
+        try {
+            delay = main.getConfig().getLong("delay");
+        } catch (Exception e) {
+            main.getLogger().log(Level.WARNING, "Couldn't get X-Ray task delay in config, using default 40 ticks.", e);
+        }
+        if(delay <= 0) delay = 40; //Use default 40 if <= 0
+
+
+        int radius = 25;
+        //Will be set to the config value, but if it doesn't work will just stay set ot 25.
+        try {
+            radius = main.getConfig().getInt("radius");
+        } catch (Exception e) {
+            main.getLogger().log(Level.WARNING, "Couldn't get X-Ray radius in config, using default 25 blocks.", e);
+        }
+        if(radius <= 0) radius = 25; //Use default 25 if <= 0
+
+        int finalRadius = radius;
         Bukkit.getScheduler().runTaskTimer(
                 main,
                 task -> {
+
+                    if(!xrayTask.containsKey(player)) xrayTask.put(player, task);
 
                     // Clear old markers
                     markers.forEach(Entity::remove);
@@ -61,18 +87,23 @@ public class XRayOutlineManager {
                         return;
                     }
 
-                    int radius = 25;
+                    //Clear ores on logout
+                    if(!player.isOnline()) {
+                        disable(player);
+                        task.cancel();
+                        return;
+                    }
+
                     Location center = player.getLocation();
 
-                    for (int x = -radius; x <= radius; x++) {
-                        for (int y = -radius; y <= radius; y++) {
-                            for (int z = -radius; z <= radius; z++) {
+                    for (int x = -finalRadius; x <= finalRadius; x++) {
+                        for (int y = -finalRadius; y <= finalRadius; y++) {
+                            for (int z = -finalRadius; z <= finalRadius; z++) {
 
                                 Location loc = center.clone().add(x, y, z);
                                 Material type = loc.getBlock().getType();
 
-                                if (!enabled.get(player.getUniqueId()).contains(type))
-                                    continue;
+                                if (!enabled.get(player.getUniqueId()).contains(type)) continue;
 
                                 Block block = loc.getBlock();
                                 Location spawnLoc = block.getLocation();
@@ -80,11 +111,7 @@ public class XRayOutlineManager {
                                 spawnLoc.setYaw(0F);
                                 spawnLoc.setPitch(0F);
 
-                                BlockDisplay blockDisplay = (BlockDisplay)
-                                        player.getWorld().spawnEntity(
-                                                spawnLoc,
-                                                EntityType.BLOCK_DISPLAY
-                                        );
+                                BlockDisplay blockDisplay = (BlockDisplay) player.getWorld().spawnEntity(spawnLoc, EntityType.BLOCK_DISPLAY);
 
                                 blockDisplay.setBlock(block.getBlockData());
 
@@ -114,13 +141,19 @@ public class XRayOutlineManager {
                         }
                     }
                 },
-                0L, 40L
+                //runs every 2 seconds
+                0L, delay
         );
     }
 
     private void disable(Player player) {
-
         enabled.remove(player.getUniqueId());
+
+        //Cancel task to prevent multiple xray tasks for one player
+        if(xrayTask.containsKey(player) && xrayTask.get(player) != null) {
+            xrayTask.get(player).cancel();
+            xrayTask.remove(player);
+        }
 
         if (activeMarkers.containsKey(player)) {
             activeMarkers.get(player).forEach(Entity::remove);
@@ -174,7 +207,7 @@ public class XRayOutlineManager {
                 case IRON_ORE -> result.add(Material.DEEPSLATE_IRON_ORE);
                 case COPPER_ORE -> {
                     result.add(Material.DEEPSLATE_COPPER_ORE);
-                    result.add(Material.COPPER_BLOCK);
+                    result.add(Material.COPPER_BLOCK); //For trial chambers
                 }
                 case LAPIS_ORE -> result.add(Material.DEEPSLATE_LAPIS_ORE);
                 case REDSTONE_ORE -> result.add(Material.DEEPSLATE_REDSTONE_ORE);

@@ -80,22 +80,17 @@ public class OreSelectorGUI implements Listener {
     }
 
     @EventHandler
-    public void onClick(InventoryClickEvent ev) {
+    public void onClick(InventoryClickEvent e) {
 
-        if (!ev.getView().getTitle().equals(
-                main.getLang().get("gui.ore_selector.title")))
-            return;
+        if (!e.getView().getTitle().equals(main.getLang().get("gui.ore_selector.title"))) return;
 
-        ev.setCancelled(true);
+        e.setCancelled(true);
 
-        Player p = (Player) ev.getWhoClicked();
-        int slot = ev.getRawSlot();
+        Player p = (Player) e.getWhoClicked();
+        int slot = e.getSlot();
 
-        // Disable all
         if (slot == DISABLE_SLOT) {
             tempSelections.put(p, new HashSet<>());
-            p.sendMessage(main.prefix +
-                    main.getLang().get("messages.ore_selector.disabled_all"));
             xrayManager.toggle(p, null);
             return;
         }
@@ -103,19 +98,20 @@ public class OreSelectorGUI implements Listener {
         // Validate
         if (slot == VALIDATE_SLOT) {
             p.closeInventory();
-            p.sendMessage(main.prefix +
-                    main.getLang().get("messages.ore_selector.validated"));
             xrayManager.toggle(p, getSelection(p).stream().toList());
             return;
         }
 
         // Toggle ore
-        Material m = slotToMaterial.get(slot);
-        if (m == null) return;
+        if (e.getCurrentItem() == null || e.getCurrentItem().getItemMeta() == null) return;
+        Material m = e.getCurrentItem().getType();
+
+        //Like the ore isn't in the supported list
+        if(!slotToMaterial.containsValue(m)) return;
 
         Set<Material> set = tempSelections.computeIfAbsent(p, k -> new HashSet<>());
 
-        String oreName = main.getLang().get("ores." + m.name());
+        String oreName = e.getCurrentItem().getItemMeta().getItemName();
 
         if (set.contains(m)) {
             set.remove(m);
