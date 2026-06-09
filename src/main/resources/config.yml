@@ -11,3 +11,7 @@ lang: en_US
 # The radius that the ore-detector will check
 ## Higher values might cause some significant lag, default value is 25
 radius: 25
+
+# The time between each X-Ray update task in ticks (20 ticks = 1 second)
+## Lower values might cause some significant lag, defualt value is 40.
+delay: 40
