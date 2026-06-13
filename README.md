@@ -6,6 +6,7 @@ Highlight ores around players using glowing outlines — no resource packs or cl
 ## Download links:
 - [Modrinth](https://modrinth.com/plugin/staffxray)
 - [CurseForge](https://www.curseforge.com/minecraft/bukkit-plugins/staff-x-ray)
+- [SpigotMC](https://www.spigotmc.org/resources/staff-x-ray.134408/)
 
 ⸻
 
