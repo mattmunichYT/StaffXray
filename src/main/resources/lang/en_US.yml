@@ -1,3 +1,24 @@
+# Staff X-Ray
+# - Developed by mattmunich
+# ----------------------------------------------------------------
+# Welcome to the en_US message configuration file.
+# Below, you can change the messages that will be shown by
+# the plugin when the language in config.yml is set to
+# this file's name (without the .yml)
+# ----------------------------------------------------------------
+# Some instructions:
+# - Color codes
+# You can use the § sign followed by a specific character to
+# add color to these messages.
+#
+# - Arguments/Variables
+# Some messages support arguments that will be formatted like:
+# %argument%. These will are hard-coded in the plugin and will
+# be replaced independently of this config. If they are
+# missing, they just won't show up in the message.
+# ----------------------------------------------------------------
+
+# The prefix will be inserted at the beginning of every message (Supports § and §x color codes)
 prefix: "§x§8§D§A§B§F§3§lS§x§8§1§A§E§E§A§lt§x§7§4§B§1§E§1§la§x§6§8§B§4§D§8§lf§x§5§B§B§7§C§F§lf §x§4§2§B§E§B§E§lX§x§3§6§C§1§B§5§l-§x§2§9§C§4§A§C§lR§x§1§D§C§7§A§3§la§x§1§0§C§A§9§A§ly §7§l>> §a"
 
 gui:

@@ -16,7 +16,7 @@ import java.util.*;
 public class OreSelectorGUI implements Listener {
 
     private final Main main;
-    private final XRayOutlineManager xrayManager;
+    private final XRayManager xrayManager;
     private final Map<Player, Set<Material>> tempSelections = new HashMap<>();
 
     private static final int DISABLE_SLOT = 17;
@@ -24,7 +24,7 @@ public class OreSelectorGUI implements Listener {
 
     private final Map<Integer, Material> slotToMaterial = new HashMap<>();
 
-    public OreSelectorGUI(Main main, XRayOutlineManager xrayManager) {
+    public OreSelectorGUI(Main main, XRayManager xrayManager) {
         this.main = main;
         this.xrayManager = xrayManager;
 
@@ -74,7 +74,7 @@ public class OreSelectorGUI implements Listener {
         }
 
         // Default: all selected
-        tempSelections.put(p, new HashSet<>(slotToMaterial.values()));
+        putAllInSelection(p);
 
         p.openInventory(inv);
     }
@@ -134,5 +134,9 @@ public class OreSelectorGUI implements Listener {
 
     public Set<Material> getSelection(Player p) {
         return tempSelections.getOrDefault(p, new HashSet<>());
+    }
+
+    public void putAllInSelection(Player p) {
+        tempSelections.put(p, new HashSet<>(slotToMaterial.values()));
     }
 }

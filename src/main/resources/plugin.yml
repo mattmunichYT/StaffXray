@@ -1,14 +1,27 @@
 name: StaffXray
-version: '1.1-RELEASE'
+version: '${version}'
 main: fr.mattmunich.staffxray.Main
 api-version: '1.21'
 author: mattmunich
 description: A powerful X-Ray plugin for your server's staff
-prefix: "[Staff X-Ray]"
+prefix: "Staff X-Ray"
 website: https://modrinth.com/plugin/staffxray
+
 permissions:
   xray:
     description: Allows to use X-Ray
+    default: op
+    children:
+      xray.config: true
+  xray.config:
+    description: Allows to configure the plugin
+    default: op
+
 commands:
   xray:
     description: Command to enable X-Ray
+    permission: xray
+    usage: /xray - Only for players
+  staffxray:
+    description: The command to get some info about the plugin
+    usage: /staffxray <[info]/[help]/[reload]>

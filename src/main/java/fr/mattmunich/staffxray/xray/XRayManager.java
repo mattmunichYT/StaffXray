@@ -10,7 +10,7 @@ import org.bukkit.util.Transformation;
 import java.util.*;
 import java.util.logging.Level;
 
-public class XRayOutlineManager {
+public class XRayManager {
 
     private final Main main;
 
@@ -18,8 +18,12 @@ public class XRayOutlineManager {
     private final Map<Player, List<BlockDisplay>> activeMarkers = new HashMap<>();
     private final Map<Player, BukkitTask> xrayTask = new  HashMap<>();
 
-    public XRayOutlineManager(Main main) {
+    public XRayManager(Main main) {
         this.main = main;
+    }
+
+    public boolean isXRaying(Player player) {
+        return enabled.containsKey(player.getUniqueId());
     }
 
     public void toggle(Player player, List<Material> ores) {

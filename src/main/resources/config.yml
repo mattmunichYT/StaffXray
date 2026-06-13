@@ -15,3 +15,8 @@ radius: 25
 # The time between each X-Ray update task in ticks (20 ticks = 1 second)
 ## Lower values might cause some significant lag, defualt value is 40.
 delay: 40
+
+# Whether X-Ray should be enabled when a player changes its gamemode to spectator
+## Requires player to have the 'xray' permission
+## Will disable when changing back to another gamemode
+enableWhenSpectator: true
